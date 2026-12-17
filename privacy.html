@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Gem Studio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="favicon.png" alt="Gem Studio logo">
+        <span>Gem Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Caption Workbench</a>
+        <a href="docs.html">Desktop &amp; API Docs</a>
+        <a class="active" href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Privacy Policy</h1>
+    <p>Effective date: December 17, 2026</p>
+    <p>
+      Gem Studio ("we", "our") operates the Gem Studio website and desktop publishing utility. This policy explains what data is processed when you use the website or connect your TikTok account.
+    </p>
+
+    <h2>1. Information We Process</h2>
+    <ul>
+      <li><strong>TikTok OAuth Tokens:</strong> When you authorize Gem via TikTok Login Kit, access and refresh tokens are stored locally on your machine to upload or publish videos on your behalf.</li>
+      <li><strong>Basic Profile Info:</strong> Using the <span class="mono">user.info.basic</span> scope, Gem reads your display name and avatar solely to show which account is connected.</li>
+      <li><strong>Drafts in Browser Storage:</strong> Hooks and captions saved in the web workbench are stored locally in your browser's <span class="mono">localStorage</span> and are not transmitted to third-party servers.</li>
+    </ul>
+
+    <h2>2. How We Use Information</h2>
+    <p>
+      Authorized tokens are used exclusively to execute user-initiated video uploads (<span class="mono">video.upload</span>) and direct posts (<span class="mono">video.publish</span>) via TikTok's official API. We do not sell, rent, or share user data with advertisers or data brokers.
+    </p>
+
+    <h2>3. Revoking Access &amp; Deletion</h2>
+    <p>
+      You can revoke Gem's access at any time from your TikTok account security settings and delete local token files from your desktop device.
+    </p>
+
+    <h2>4. Contact</h2>
+    <p>Questions about this Privacy Policy can be sent to <span class="mono">raphael@gaspoz-fleiner.com</span>.</p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Gem Studio Desktop &amp; Web</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Workbench</a>
+        <a href="docs.html">API Docs</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

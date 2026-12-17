@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gem Studio — Short-Form Video &amp; TikTok Publishing Workbench</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="favicon.png" alt="Gem Studio logo">
+        <span>Gem Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a class="active" href="index.html">Home</a>
+        <a href="studio.html">Caption Workbench</a>
+        <a href="docs.html">Desktop &amp; API Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-workspace">
+      <div>
+        <h1>Build, frame, and publish 9:16 creator videos from your desktop.</h1>
+        <p class="lead">
+          Gem Studio is a desktop publishing companion for indie developers and solo creators. Compose hooks, verify 1080x1920 safe zones, and send finished MP4 renders directly to TikTok through the official Content Posting API.
+        </p>
+
+        <div class="panel form-grid">
+          <div>
+            <label for="hook-input">Opening Hook (0–2.5s)</label>
+            <input id="hook-input" type="text" value="Stop memorizing 40-page prompt guides.">
+          </div>
+          <div>
+            <label for="caption-input">Post Description</label>
+            <textarea id="caption-input">Gem Studio pairs local 9:16 video renders with real project specs so creators ship working demos instead of static mockups.</textarea>
+          </div>
+          <div>
+            <label for="tags-input">Hashtags</label>
+            <input id="tags-input" type="text" value="#vibecoding #devtools #coding #buildinpublic">
+          </div>
+          <div>
+            <label><input id="safe-toggle" type="checkbox" checked> Show TikTok UI Safe-Zone Guide</label>
+          </div>
+          <div class="btn-row">
+            <button id="save-draft-btn" class="btn btn-primary" type="button">Save Draft to Queue</button>
+            <button id="export-json-btn" class="btn" type="button">Export JSON Spec</button>
+            <a class="btn" href="docs.html">Read API Setup</a>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-preview" aria-label="9:16 Mobile Safe-Zone Preview">
+          <div id="safe-guide" class="safe-guide"></div>
+          <div id="preview-hook" class="preview-hook"></div>
+          <div id="preview-caption" class="preview-caption"></div>
+          <div class="preview-meta">
+            <span>1080x1920 (9:16)</span>
+            <span id="char-count">0 / 2200 chars</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <h2>Saved Post Queue</h2>
+      <div id="draft-list" class="draft-list"></div>
+    </section>
+
+    <section class="section-band">
+      <h2>Official TikTok Desktop Workflow</h2>
+      <table class="split-table">
+        <thead>
+          <tr>
+            <th>Stage</th>
+            <th>Endpoint / Scope</th>
+            <th>What Happens</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. Authorize Account</td>
+            <td class="mono">user.info.basic</td>
+            <td>Desktop app opens TikTok OAuth PKCE flow and receives callback on <span class="mono">127.0.0.1:8765</span>.</td>
+          </tr>
+          <tr>
+            <td>2. Initialize Upload</td>
+            <td class="mono">video.upload</td>
+            <td>Requests a signed upload URL for a local H.264 <span class="mono">1080x1920</span> MP4 render.</td>
+          </tr>
+          <tr>
+            <td>3. Publish or Draft</td>
+            <td class="mono">video.publish</td>
+            <td>Posts directly with user-approved privacy settings or sends to TikTok Studio drafts.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Gem Studio Desktop &amp; Web</span>
+      <div class="footer-links">
+        <a href="studio.html">Workbench</a>
+        <a href="docs.html">API Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Desktop &amp; API Docs — Gem Studio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="favicon.png" alt="Gem Studio logo">
+        <span>Gem Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Caption Workbench</a>
+        <a class="active" href="docs.html">Desktop &amp; API Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container prose">
+    <h1>Gem Desktop &amp; TikTok Content Posting API</h1>
+    <p>
+      Gem is a local desktop publishing utility that prepares 1080x1920 H.264 MP4 videos and uploads them to an authorized creator's TikTok account using OAuth 2.0 with PKCE.
+    </p>
+
+    <h2>1. OAuth Redirect &amp; Scopes</h2>
+    <p>
+      The desktop client listens locally on <span class="mono">http://127.0.0.1:8765/callback</span> during sign-in and requests only:
+    </p>
+    <ul>
+      <li><span class="mono">user.info.basic</span> to display the connected TikTok profile name.</li>
+      <li><span class="mono">video.upload</span> to upload video drafts into TikTok Studio.</li>
+      <li><span class="mono">video.publish</span> to publish videos directly when explicitly confirmed by the user.</li>
+    </ul>
+
+    <h2>2. Direct Post Flow</h2>
+    <p>
+      Before publishing, Gem queries <span class="mono">/v2/post/publish/creator_info/query/</span> to verify allowed privacy options and max duration, initializes the upload via <span class="mono">/v2/post/publish/video/init/</span>, streams MP4 chunks to the returned upload URL, and polls <span class="mono">/v2/post/publish/status/fetch/</span> until completion.
+    </p>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Gem Studio Desktop &amp; Web</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="studio.html">Workbench</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

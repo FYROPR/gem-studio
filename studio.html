@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Caption Workbench — Gem Studio</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="index.html">
+        <img src="favicon.png" alt="Gem Studio logo">
+        <span>Gem Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="index.html">Home</a>
+        <a class="active" href="studio.html">Caption Workbench</a>
+        <a href="docs.html">Desktop &amp; API Docs</a>
+        <a href="privacy.html">Privacy</a>
+        <a href="terms.html">Terms</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-workspace">
+      <div>
+        <h1>Caption &amp; Hook Workbench</h1>
+        <p class="lead">Draft hooks, check character limits, and queue post metadata for Gem Desktop uploads.</p>
+        <div class="panel form-grid">
+          <div>
+            <label for="hook-input">Opening Hook</label>
+            <input id="hook-input" type="text" value="Same AI. Same prompt. 78/100 vs 0/100.">
+          </div>
+          <div>
+            <label for="caption-input">Post Description</label>
+            <textarea id="caption-input">Side-by-side test: without structured specs the AI built a fake localStorage demo. With structured specs it shipped Express, SQLite, and passing tests.</textarea>
+          </div>
+          <div>
+            <label for="tags-input">Hashtags</label>
+            <input id="tags-input" type="text" value="#aislop #webdev #coding #devtools">
+          </div>
+          <div>
+            <label><input id="safe-toggle" type="checkbox" checked> Show Safe-Zone Guide</label>
+          </div>
+          <div class="btn-row">
+            <button id="save-draft-btn" class="btn btn-primary" type="button">Save Draft</button>
+            <button id="export-json-btn" class="btn" type="button">Export JSON</button>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="phone-preview">
+          <div id="safe-guide" class="safe-guide"></div>
+          <div id="preview-hook" class="preview-hook"></div>
+          <div id="preview-caption" class="preview-caption"></div>
+          <div class="preview-meta">
+            <span>9:16 Safe Zone</span>
+            <span id="char-count">0 / 2200 chars</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-band">
+      <h2>Queued Drafts</h2>
+      <div id="draft-list" class="draft-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-row">
+      <span>Gem Studio Desktop &amp; Web</span>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="docs.html">API Docs</a>
+        <a href="privacy.html">Privacy Policy</a>
+        <a href="terms.html">Terms of Service</a>
+      </div>
+    </div>
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
